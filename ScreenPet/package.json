@@ -1,0 +1,41 @@
+{
+  "name": "screenpet",
+  "version": "1.0.0",
+  "description": "ScreenPet - Living AI desktop creature for Windows with Android companion",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc && node -e \"const fs=require('fs');fs.mkdirSync('dist',{recursive:true});fs.copyFileSync('src/renderer/pet.css','dist/pet.css');fs.copyFileSync('src/renderer/dashboard.css','dist/dashboard.css');fs.copyFileSync('src/main/windows.ps1','dist/windows.ps1');\" && esbuild src/main/main.ts src/main/preload.ts --bundle --external:koffi --external:electron --platform=node --outdir=dist && esbuild src/renderer/pet.tsx --bundle --minify --outfile=dist/pet.js && esbuild src/renderer/dashboard.tsx --bundle --minify --outfile=dist/dashboard.js",
+    "test": "npm run build && electron . --smoke",
+    "start": "npm run build && electron .",
+    "dist:win": "npm run build && npx electron-builder --win"
+  },
+  "keywords": [
+    "screenpet",
+    "electron",
+    "ai-pet",
+    "desktop-pet"
+  ],
+  "author": "Kavinitin",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@types/three": "^0.188.0",
+    "koffi": "^3.5.1",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.1",
+    "electron": "^42.11.18",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}

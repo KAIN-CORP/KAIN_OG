@@ -1,0 +1,31 @@
+body{margin:0;overflow:hidden;user-select:none;pointer-events:none}
+.pet{position:absolute;width:144px;height:120px;--step:.52s}
+button{position:absolute;bottom:126px;left:2px;width:140px;padding:10px 4px;background:#fff8e8;color:#492e2b;border:2px solid;border-radius:18px;font:600 14px "Segoe UI";pointer-events:auto;cursor:pointer}
+button:after{content:"";position:absolute;bottom:-7px;left:65px;background:#fff8e8;width:10px;height:10px;transform:rotate(45deg);border:solid #492e2b;border-width:0 2px 2px 0}
+svg{transform:scaleX(var(--face));overflow:visible}
+.dog{pointer-events:visiblePainted;cursor:grab;transform-origin:72px 114px;animation:breathe 2.6s infinite ease-in-out}
+.tail{transform-origin:40px 80px;animation:wag var(--wag) infinite alternate ease-in-out}
+.eyes{transform-origin:98px 45px;animation:blink 4s infinite}
+.closed,.tongue,[data-pose=held] .shadow{display:none}
+.leg{transform-box:fill-box;transform-origin:top}
+[data-pose=run]{--step:.29s}
+:is([data-pose=walk],[data-pose=run]) .leg{animation:stride var(--step) infinite ease-in-out}
+:is([data-pose=walk],[data-pose=run]) .b{animation-direction:reverse;animation-delay:calc(var(--step) / -2)}
+:is([data-pose=walk],[data-pose=run]) .dog{animation:bob calc(var(--step) / 2) infinite ease-in-out}
+:is([data-pose=happy],[data-pose=run]) .tongue,[data-pose=sleep] .closed{display:inline}
+[data-pose=happy] .dog{animation:hop .45s infinite}
+[data-pose=held] .dog{cursor:grabbing;animation:wag .6s alternate infinite;transform-origin:72px 20px}
+[data-pose=sit] .rear{transform:translate(15px,23px) scale(.84,.8)}
+[data-pose=sit] .head{transform:translate(-6px,6px) rotate(-5deg)}
+[data-pose=sleep] .dog{animation:nap 3s infinite ease-in-out}
+[data-pose=sleep] .eyes{display:none}
+[data-pose=sleep] .tail{animation:none}
+[data-pose=stretch] .head{transform:translate(4px,34px)}
+[data-pose=stretch] .rear{transform:skewY(8deg) translateY(-9px)}
+@keyframes nap{0%,100%{transform:scaleY(.56)}50%{transform:scaleY(.6)}}
+@keyframes breathe{50%{transform:scaleY(.97)}}
+@keyframes wag{from{transform:rotate(-9deg)}to{transform:rotate(12deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.05)}}
+@keyframes stride{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(25deg)}}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes hop{50%{transform:translateY(-16px)}}

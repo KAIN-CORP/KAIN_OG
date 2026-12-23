@@ -1,0 +1,26 @@
+appId: com.kaincorp.tenant
+productName: Tenant
+directories:
+  output: tenant-release
+compression: store
+asarUnpack:
+  - node_modules/@koromix/**/*
+  - node_modules/koffi/**/*
+  - dist/windows.ps1
+files:
+  - dist/*.js
+  - dist/*.css
+  - dist/windows.ps1
+  - assets/**/*
+  - index.html
+  - dashboard.html
+  - package.json
+win:
+  signAndEditExecutable: false
+  icon: assets/icon.ico
+  target:
+    - nsis
+  artifactName: "${productName}-Setup-${version}.${ext}"
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true

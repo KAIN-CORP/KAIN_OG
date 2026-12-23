@@ -1,15 +1,25 @@
 # KAIN_OG
 
-This repository is reserved for the KAIN_OG project. No project source or setup instructions have been published yet.
+Project collection for KAIN-CORP.
 
-## Status
+## ScreenPet
 
-The project scope and installation instructions will be documented when source files are added.
+[ScreenPet](ScreenPet/README.md) is a Windows desktop AI companion built with Electron, TypeScript and React, with an Android companion app.
+
+For Windows development, install the Node.js version required by ScreenPet, then run
+
+```powershell
+cd ScreenPet
+npm.cmd ci
+npm.cmd start
+```
+
+See the [ScreenPet guide](ScreenPet/README.md) for testing, packaging and permissions.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution process.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-No project license has been specified yet. Check with the maintainers before reusing or distributing the project.
+Check the project files and contact the maintainers before reuse or distribution.
